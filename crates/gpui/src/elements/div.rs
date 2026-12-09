@@ -3046,6 +3046,9 @@ impl Interactivity {
                                     listener(drag.value.as_ref(), window, cx);
                                     window.refresh();
                                     cx.stop_propagation();
+                                } else {
+                                    // Keep rejected drops available to other targets while bubbling.
+                                    cx.active_drag = Some(drag);
                                 }
                             }
                         }
@@ -4575,6 +4578,176 @@ mod tests {
         util::FluentBuilder as _,
     };
     use std::{cell::Cell, rc::Weak};
+
+    #[derive(Clone, Copy)]
+    enum ChildDropTarget {
+        Accept,
+        Reject,
+        DifferentPayload,
+    }
+
+    struct NestedDropTestView {
+        parent_accepts: bool,
+        child_target: ChildDropTarget,
+        dropped_on: Rc<RefCell<Vec<(&'static str, u32)>>>,
+    }
+
+    impl Render for NestedDropTestView {
+        fn render(&mut self, _: &mut Window, _: &mut Context<Self>) -> impl IntoElement {
+            let parent_accepts = self.parent_accepts;
+            let child_target = self.child_target;
+            let parent_drops = self.dropped_on.clone();
+            let child_drops = self.dropped_on.clone();
+            let wrong_payload_drops = self.dropped_on.clone();
+            div()
+                .relative()
+                .size_full()
+                .child(
+                    div()
+                        .id("drag-source")
+                        .absolute()
+                        .top_0()
+                        .left_0()
+                        .size(px(30.))
+                        .on_drag(17_u32, |_, _, _, cx| cx.new(|_| crate::Empty)),
+                )
+                .child(
+                    div()
+                        .id("parent-drop-target")
+                        .absolute()
+                        .top_0()
+                        .left(px(60.))
+                        .size(px(60.))
+                        .can_drop(move |_, _, _| parent_accepts)
+                        .on_drop(move |value: &u32, _, _| {
+                            parent_drops.borrow_mut().push(("parent", *value));
+                        })
+                        .child(
+                            div()
+                                .id("child-drop-target")
+                                .size_full()
+                                .can_drop(move |_, _, _| {
+                                    !matches!(child_target, ChildDropTarget::Reject)
+                                })
+                                .when(
+                                    !matches!(child_target, ChildDropTarget::DifferentPayload),
+                                    |child| {
+                                        child.on_drop(move |value: &u32, _, _| {
+                                            child_drops.borrow_mut().push(("child", *value));
+                                        })
+                                    },
+                                )
+                                .on_drop(move |_: &String, _, _| {
+                                    wrong_payload_drops.borrow_mut().push(("wrong payload", 0));
+                                }),
+                        ),
+                )
+        }
+    }
+
+    #[gpui::test]
+    fn nested_drop_routes_to_the_first_eligible_target(cx: &mut TestAppContext) {
+        struct Case {
+            name: &'static str,
+            parent_accepts: bool,
+            child_target: ChildDropTarget,
+            cancel_before_release: bool,
+            expected: &'static [(&'static str, u32)],
+        }
+
+        for case in [
+            Case {
+                name: "accepted child handles the drop only once",
+                parent_accepts: true,
+                child_target: ChildDropTarget::Accept,
+                cancel_before_release: false,
+                expected: &[("child", 17)],
+            },
+            Case {
+                name: "all targets reject and the release cancels the drag",
+                parent_accepts: false,
+                child_target: ChildDropTarget::Reject,
+                cancel_before_release: false,
+                expected: &[],
+            },
+            Case {
+                name: "different child payload allows the parent to handle the drop",
+                parent_accepts: true,
+                child_target: ChildDropTarget::DifferentPayload,
+                cancel_before_release: false,
+                expected: &[("parent", 17)],
+            },
+            Case {
+                name: "cancelled drag never reaches a drop listener",
+                parent_accepts: true,
+                child_target: ChildDropTarget::Accept,
+                cancel_before_release: true,
+                expected: &[],
+            },
+            Case {
+                name: "rejected child allows the parent to handle the drop",
+                parent_accepts: true,
+                child_target: ChildDropTarget::Reject,
+                cancel_before_release: false,
+                expected: &[("parent", 17)],
+            },
+        ] {
+            let dropped_on = Rc::new(RefCell::new(Vec::new()));
+            let window = cx.add_window({
+                let dropped_on = dropped_on.clone();
+                move |_, _| NestedDropTestView {
+                    parent_accepts: case.parent_accepts,
+                    child_target: case.child_target,
+                    dropped_on,
+                }
+            });
+
+            let result = cx.update_window(window.into(), |_, window, cx| {
+                window.draw(cx).clear(cx);
+                window.dispatch_event(
+                    MouseDownEvent {
+                        position: point(px(10.), px(10.)),
+                        button: MouseButton::Left,
+                        ..Default::default()
+                    }
+                    .to_platform_input(),
+                    cx,
+                );
+                window.dispatch_event(
+                    MouseMoveEvent {
+                        position: point(px(20.), px(20.)),
+                        pressed_button: Some(MouseButton::Left),
+                        ..Default::default()
+                    }
+                    .to_platform_input(),
+                    cx,
+                );
+                assert!(cx.has_active_drag(), "case: {}", case.name);
+
+                if case.cancel_before_release {
+                    assert!(cx.stop_active_drag(window), "case: {}", case.name);
+                }
+                window.draw(cx).clear(cx);
+                window.dispatch_event(
+                    MouseUpEvent {
+                        position: point(px(70.), px(10.)),
+                        button: MouseButton::Left,
+                        ..Default::default()
+                    }
+                    .to_platform_input(),
+                    cx,
+                );
+                assert!(!cx.has_active_drag(), "case: {}", case.name);
+            });
+            assert!(result.is_ok(), "case: {}: {result:?}", case.name);
+            assert_eq!(
+                dropped_on.borrow().as_slice(),
+                case.expected,
+                "case: {}",
+                case.name,
+            );
+        }
+    }
 
     struct GroupHoverTestView {
         render_count: Rc<Cell<usize>>,

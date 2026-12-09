@@ -43,3 +43,5 @@ renames **Unreleased** to the version and date, and starts a new empty
 ### Changed
 
 ### Fixed
+
+- gpui: Preserve rejected nested drops so an eligible parent drop target can handle them.
