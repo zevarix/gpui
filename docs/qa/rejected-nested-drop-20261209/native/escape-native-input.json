@@ -1,0 +1,7 @@
+{
+  "target_process_id": 40100,
+  "started_utc": "2026-12-09T15:49:00.7468955Z",
+  "status": "escape-input-sent",
+  "binary_sha256": "4adb3bc4b23f1ff19f0f2d1b5022ebb0cc31e86b5fcd3b0aa22dccc8fe938f8b",
+  "completed_utc": "2026-12-09T15:49:02.1025584Z"
+}

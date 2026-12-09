@@ -1,0 +1,8 @@
+{
+  "exit_code": 0,
+  "command": "cargo +1.100.0 clippy --locked --offline --jobs 2 -p gpui --example rejected_nested_drop -- -D warnings",
+  "rustfmt": "pass",
+  "whitespace": "pass",
+  "fixture_sha256": "a9e82dc25e5626e6cff82a84559e7d4ff937f045cad922cddb87e736765e3672",
+  "completed_utc": "2026-12-09T15:51:30.5168748Z"
+}

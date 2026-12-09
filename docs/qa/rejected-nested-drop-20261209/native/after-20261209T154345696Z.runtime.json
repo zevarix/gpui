@@ -1,0 +1,12 @@
+{
+  "variant": "after",
+  "label": "After - f77d71a5",
+  "process_id": 40100,
+  "source_commit": "f77d71a5f9a3a88e06f133bb577abad4957e2a54",
+  "binary_sha256": "4adb3bc4b23f1ff19f0f2d1b5022ebb0cc31e86b5fcd3b0aa22dccc8fe938f8b",
+  "started_utc": "2026-12-09T15:43:46.1263791Z",
+  "stdout": "after-20261209T154345696Z.stdout.log",
+  "stderr": "after-20261209T154345696Z.stderr.log",
+  "closed_utc": "2026-12-09T15:50:08.5156046Z",
+  "exit_code": 0
+}

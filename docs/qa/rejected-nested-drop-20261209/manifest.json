@@ -1,0 +1,507 @@
+{
+  "schema": "gpui-rejected-nested-drop-qualification/v1",
+  "recorded_utc": "2026-12-09T15:54:44.7541198Z",
+  "repository": "zevarix/gpui",
+  "contribution_branch": "fix/rejected-nested-drop-20261209",
+  "qualification_branch": "qualification/rejected-nested-drop-20261209",
+  "candidate": "f77d71a5f9a3a88e06f133bb577abad4957e2a54",
+  "candidate_tree": "400ec064e5ce743b52428457be5d536e3d43eac0",
+  "baseline": "9dd179965060690b5947623c0c0734460a3cbed7",
+  "baseline_tree": "cf2c8d2d05007a94cbc5ccda8be97d3d37338aef",
+  "upstream_inspected": "e5b86cda3cba1780d9a86321f6919a340e344a3a",
+  "upstream_delta": "CI workflow only",
+  "platform": {
+    "os": "Windows 11 Pro",
+    "version": "10.0.26300",
+    "target": "x86_64-pc-windows-msvc",
+    "rust": "1.100.0",
+    "dpi_claim": "Only the observed desktop configuration; no broader DPI qualification"
+  },
+  "fixture_sha256": "a9e82dc25e5626e6cff82a84559e7d4ff937f045cad922cddb87e736765e3672",
+  "build_receipts": [
+    "docs/qa/rejected-nested-drop-20261209/builds/before-build.json",
+    "docs/qa/rejected-nested-drop-20261209/builds/after-build.json"
+  ],
+  "prior_automated_evidence": {
+    "status": "original raw hashes verified; retained results not rerun this turn",
+    "focused_baseline": "expected failure before fix",
+    "focused_candidate": "1 Rust test, 5 named cases, passed",
+    "library": "540 passed, 0 failed, 2 ignored",
+    "tests_clippy": "passed with warnings denied"
+  },
+  "native_evidence_kind": "agent-operated actual native executable with personally inspected screenshots",
+  "native_observations": [
+    {
+      "variant": "before",
+      "scenario": "rejected child with eligible parent",
+      "started": 1,
+      "parent": 0,
+      "child": 0,
+      "active_drag": false,
+      "result": "confirmed defect",
+      "image": "01-before-child-rejects.png"
+    },
+    {
+      "variant": "before",
+      "scenario": "direct parent control",
+      "started": 1,
+      "parent": 1,
+      "child": 0,
+      "active_drag": false,
+      "result": "pass",
+      "image": "02-before-direct-parent.png"
+    },
+    {
+      "variant": "before",
+      "scenario": "accepted child",
+      "started": 1,
+      "parent": 0,
+      "child": 1,
+      "active_drag": false,
+      "result": "pass",
+      "image": "03-before-child-accepts.png"
+    },
+    {
+      "variant": "before",
+      "scenario": "different child payload",
+      "started": 1,
+      "parent": 1,
+      "child": 0,
+      "active_drag": false,
+      "result": "pass",
+      "image": "04-before-other-payload.png"
+    },
+    {
+      "variant": "after",
+      "scenario": "rejected child with eligible parent",
+      "started": 1,
+      "parent": 1,
+      "child": 0,
+      "active_drag": false,
+      "result": "pass",
+      "image": "06-after-child-rejects.png"
+    },
+    {
+      "variant": "after",
+      "scenario": "accepted child",
+      "started": 1,
+      "parent": 0,
+      "child": 1,
+      "active_drag": false,
+      "result": "pass",
+      "image": "07-after-child-accepts.png"
+    },
+    {
+      "variant": "after",
+      "scenario": "all targets reject",
+      "started": 1,
+      "parent": 0,
+      "child": 0,
+      "active_drag": false,
+      "result": "pass",
+      "image": "08-after-both-reject.png"
+    },
+    {
+      "variant": "after",
+      "scenario": "different child payload",
+      "started": 1,
+      "parent": 1,
+      "child": 0,
+      "active_drag": false,
+      "result": "pass",
+      "image": "09-after-other-payload.png"
+    },
+    {
+      "variant": "after",
+      "scenario": "release outside both targets",
+      "started": 1,
+      "parent": 0,
+      "child": 0,
+      "active_drag": false,
+      "result": "pass",
+      "image": "10-after-outside-drop.png"
+    },
+    {
+      "variant": "after",
+      "scenario": "Escape while native drag active",
+      "started": 1,
+      "parent": 0,
+      "child": 0,
+      "active_drag": false,
+      "result": "pass",
+      "image": "12-after-escape-cancel.png",
+      "active_image": "11-after-active-drag.png",
+      "cancellation_binding": "explicit fixture handler using stop_active_drag"
+    },
+    {
+      "variant": "after",
+      "scenario": "drag after Escape cancellation",
+      "started": 2,
+      "parent": 1,
+      "child": 0,
+      "active_drag": false,
+      "result": "pass",
+      "image": "13-after-cancel-recovery.png"
+    }
+  ],
+  "normal_close": {
+    "after": 0,
+    "before": 0
+  },
+  "text_archive": "UTF-8 LF copies; two retained test logs have terminal blank lines normalized to one ending newline. Original host bytes and hashes remain preserved.",
+  "original_text_hashes": [
+    {
+      "path": "docs/qa/rejected-nested-drop-20261209/code-review.json",
+      "original_sha256": "7646b72092f068d7c0ee80d2709fb5c6f1d662fcbe3141d6594be37af9b2e6da",
+      "archived_sha256": "7646b72092f068d7c0ee80d2709fb5c6f1d662fcbe3141d6594be37af9b2e6da"
+    },
+    {
+      "path": "docs/qa/rejected-nested-drop-20261209/automated/baseline.log",
+      "original_sha256": "2260911df534821a35daeb1f43a10ab06fd60c3b80ea4008e74a8b768d7d8832",
+      "archived_sha256": "f1d89d68978c8e8a3c1bda9797ffbc8a1bbf8e0bc5c38a066f81169e68fce836"
+    },
+    {
+      "path": "docs/qa/rejected-nested-drop-20261209/automated/candidate.log",
+      "original_sha256": "49a27baefc83f6c374ceaddf6cc6b3de9d35b8fb403184b39b4d2ea6e2f74ccc",
+      "archived_sha256": "1de5cf7a5da2e3f5c2e5863408bab7c90d27cdf138100ba78e49cec2c2599c6c"
+    },
+    {
+      "path": "docs/qa/rejected-nested-drop-20261209/automated/clippy.log",
+      "original_sha256": "86db740ae3ce6fcf29dc5192db8eb0ea4fbb56cf8dfebeafb914009973b88bba",
+      "archived_sha256": "dc227763213e050d1df6d9ff724fc78a5352e05fb9522153199684a0a03816fc"
+    },
+    {
+      "path": "docs/qa/rejected-nested-drop-20261209/automated/full-library.log",
+      "original_sha256": "f8feca9f8e6b899e1b0977c37e695e1aea8e7528f83039477e66324c89fa9803",
+      "archived_sha256": "937157b5878209fec519597ef0a02917aa3a74d94c8e7d0c55fd960dbf726aaa"
+    },
+    {
+      "path": "docs/qa/rejected-nested-drop-20261209/builds/after-build.json",
+      "original_sha256": "d848f9d010c0788621ffa52d39af438715d82f6e6c4b2e3f07c6d6a7e6838425",
+      "archived_sha256": "ed3a27063dab4824df0821ebc7275ceb18efd581af9fa766043f5bdce397fb5c"
+    },
+    {
+      "path": "docs/qa/rejected-nested-drop-20261209/builds/after-build.log",
+      "original_sha256": "a390bfb2292d84aea697820e672d4152643b3a7f8f6552db9de45eaa57ea66a8",
+      "archived_sha256": "fe63105c185787a882e39d34b6ff9cb9386bf77d86c20054cc551b9118a295f7"
+    },
+    {
+      "path": "docs/qa/rejected-nested-drop-20261209/builds/before-build-initial-wrapper-failure.log",
+      "original_sha256": "155878e9e5bc7f28c41a54e59cff09535dce399ffcefa33e8b6b12a4e4f8dd65",
+      "archived_sha256": "ff4c941e3f2d19f3b9e2d4b3bb5d16029f9aaad507f30be825d1a3733e1b3e23"
+    },
+    {
+      "path": "docs/qa/rejected-nested-drop-20261209/builds/before-build.json",
+      "original_sha256": "b4e831293edf3768b474fb4a56b7860cfa62de6e3da268d04f96850d69f77286",
+      "archived_sha256": "058bc72402433dc9fe9263bc983373d4f2cc93f36a3e5ec90fec98dc1b121a54"
+    },
+    {
+      "path": "docs/qa/rejected-nested-drop-20261209/builds/before-build.log",
+      "original_sha256": "5a169719802ee3e48da340382e2bf40769aa387e0425e02f01a15cf3bc5648c6",
+      "archived_sha256": "8e5bccc79150fd2d6d90ee567102e8636282b6cd7a032f1760700c1c3c950535"
+    },
+    {
+      "path": "docs/qa/rejected-nested-drop-20261209/builds/fixture-checks.json",
+      "original_sha256": "22a04d7b83846a68b2adfff28c0c39af64939bbe1eacfd3aebdb30a4473f10f6",
+      "archived_sha256": "a1e8a9b012e19871c5e7076d42f50f191138dd6a4e6cbca721cdb895e9b5bb4f"
+    },
+    {
+      "path": "docs/qa/rejected-nested-drop-20261209/builds/fixture-clippy.log",
+      "original_sha256": "364e6b5fadf1f22ea3905e3c591026545da939e0b033aca967684b8997728c35",
+      "archived_sha256": "aef3f515b5aa624077fdf44aef1a0c5e846c4ae2fdfbf774bc87975c1cf0d470"
+    },
+    {
+      "path": "docs/qa/rejected-nested-drop-20261209/native/after-20261209T154345696Z.runtime.json",
+      "original_sha256": "a792a42bf42258bbe0446d0df20b93539f01dbde9ba011e689be12552addd58d",
+      "archived_sha256": "ab31739345849879a5c1e2a27376ae825406d42a59a819fa36853934fdc449fa"
+    },
+    {
+      "path": "docs/qa/rejected-nested-drop-20261209/native/after-20261209T154345696Z.stderr.log",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "archived_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/qa/rejected-nested-drop-20261209/native/after-20261209T154345696Z.stdout.log",
+      "original_sha256": "6c85c0946188dd829b063052d502b8a5c6627ca950da8dc4d54c207acca1528a",
+      "archived_sha256": "6c85c0946188dd829b063052d502b8a5c6627ca950da8dc4d54c207acca1528a"
+    },
+    {
+      "path": "docs/qa/rejected-nested-drop-20261209/native/before-20261209T153958890Z.runtime.json",
+      "original_sha256": "3e9c8b1e285652b8783c4df88fc458a808f430cb79d84371b8188b0dd70aa610",
+      "archived_sha256": "8747fd4f143526174502c8ba90a092cde4c5d32f81add0c52371abec06a28eed"
+    },
+    {
+      "path": "docs/qa/rejected-nested-drop-20261209/native/before-20261209T153958890Z.stderr.log",
+      "original_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "archived_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/qa/rejected-nested-drop-20261209/native/before-20261209T153958890Z.stdout.log",
+      "original_sha256": "523e9635b92a77f3a1016f137879b2245feae76d85bddc7032ddcfd8813b4d80",
+      "archived_sha256": "523e9635b92a77f3a1016f137879b2245feae76d85bddc7032ddcfd8813b4d80"
+    },
+    {
+      "path": "docs/qa/rejected-nested-drop-20261209/native/escape-native-input.json",
+      "original_sha256": "79332a9c641206fd764c65e9ded5af59969c5f14a0c6ccce8be8bd0edd918bda",
+      "archived_sha256": "4ab410c475c7dc863f59a9863c50c053a728e81844d776d6846ceee71c313656"
+    },
+    {
+      "path": "docs/qa/rejected-nested-drop-20261209/native/native-observations.json",
+      "original_sha256": "50aa7b4889313924b95ab55a5d831cbbfb62c1ead17f909ff8dba76728b757f8",
+      "archived_sha256": "50aa7b4889313924b95ab55a5d831cbbfb62c1ead17f909ff8dba76728b757f8"
+    },
+    {
+      "path": "docs/qa/rejected-nested-drop-20261209/scripts/After.cmd",
+      "original_sha256": "589e9e405f69735400526b1a8ab1921e288ab30df4f912a9dc280a72eb8ea1e1",
+      "archived_sha256": "5efe78e81268e425cd84d1634307fe113c376906421354328a654ff85f732d40"
+    },
+    {
+      "path": "docs/qa/rejected-nested-drop-20261209/scripts/Before.cmd",
+      "original_sha256": "6680b93d2abf2a32d9976402338b3ce6681842726f370cd762010939b0225bc5",
+      "archived_sha256": "393591c7f892e7f1a4b9fb1d9094c7933cdc348d6cbb14d277730588dffd88d4"
+    },
+    {
+      "path": "docs/qa/rejected-nested-drop-20261209/scripts/build-native.ps1",
+      "original_sha256": "f5f0db9a99eed8a61e6cac3688589968dd834b42cd0369caa4538b9fd839697f",
+      "archived_sha256": "f5f0db9a99eed8a61e6cac3688589968dd834b42cd0369caa4538b9fd839697f"
+    },
+    {
+      "path": "docs/qa/rejected-nested-drop-20261209/scripts/check-escape.ps1",
+      "original_sha256": "b81272d62982d77377ad6ef665da74beec04e4bb279351ec68cbb1dbedfce9a5",
+      "archived_sha256": "b81272d62982d77377ad6ef665da74beec04e4bb279351ec68cbb1dbedfce9a5"
+    },
+    {
+      "path": "docs/qa/rejected-nested-drop-20261209/scripts/check-fixture.ps1",
+      "original_sha256": "da0e07dea5425e5ea172e586a7867fca7dbc51afda6e2e6ea3dbccf26b8d41fc",
+      "archived_sha256": "da0e07dea5425e5ea172e586a7867fca7dbc51afda6e2e6ea3dbccf26b8d41fc"
+    },
+    {
+      "path": "docs/qa/rejected-nested-drop-20261209/scripts/launch-review.ps1",
+      "original_sha256": "3fba7a3baed2b575834401d999e87547d40e9db8b5d817637d2fd2c31bb3cf48",
+      "archived_sha256": "3fba7a3baed2b575834401d999e87547d40e9db8b5d817637d2fd2c31bb3cf48"
+    }
+  ],
+  "files": [
+    {
+      "path": "docs/qa/rejected-nested-drop-20261209/automated/baseline.log",
+      "bytes": 1432,
+      "sha256": "f1d89d68978c8e8a3c1bda9797ffbc8a1bbf8e0bc5c38a066f81169e68fce836"
+    },
+    {
+      "path": "docs/qa/rejected-nested-drop-20261209/automated/candidate.log",
+      "bytes": 719,
+      "sha256": "1de5cf7a5da2e3f5c2e5863408bab7c90d27cdf138100ba78e49cec2c2599c6c"
+    },
+    {
+      "path": "docs/qa/rejected-nested-drop-20261209/automated/clippy.log",
+      "bytes": 8833,
+      "sha256": "dc227763213e050d1df6d9ff724fc78a5352e05fb9522153199684a0a03816fc"
+    },
+    {
+      "path": "docs/qa/rejected-nested-drop-20261209/automated/full-library.log",
+      "bytes": 42179,
+      "sha256": "937157b5878209fec519597ef0a02917aa3a74d94c8e7d0c55fd960dbf726aaa"
+    },
+    {
+      "path": "docs/qa/rejected-nested-drop-20261209/builds/after-build.json",
+      "bytes": 1067,
+      "sha256": "ed3a27063dab4824df0821ebc7275ceb18efd581af9fa766043f5bdce397fb5c"
+    },
+    {
+      "path": "docs/qa/rejected-nested-drop-20261209/builds/after-build.log",
+      "bytes": 10579,
+      "sha256": "fe63105c185787a882e39d34b6ff9cb9386bf77d86c20054cc551b9118a295f7"
+    },
+    {
+      "path": "docs/qa/rejected-nested-drop-20261209/builds/before-build-initial-wrapper-failure.log",
+      "bytes": 9173,
+      "sha256": "ff4c941e3f2d19f3b9e2d4b3bb5d16029f9aaad507f30be825d1a3733e1b3e23"
+    },
+    {
+      "path": "docs/qa/rejected-nested-drop-20261209/builds/before-build.json",
+      "bytes": 1069,
+      "sha256": "058bc72402433dc9fe9263bc983373d4f2cc93f36a3e5ec90fec98dc1b121a54"
+    },
+    {
+      "path": "docs/qa/rejected-nested-drop-20261209/builds/before-build.log",
+      "bytes": 10591,
+      "sha256": "8e5bccc79150fd2d6d90ee567102e8636282b6cd7a032f1760700c1c3c950535"
+    },
+    {
+      "path": "docs/qa/rejected-nested-drop-20261209/builds/fixture-checks.json",
+      "bytes": 325,
+      "sha256": "a1e8a9b012e19871c5e7076d42f50f191138dd6a4e6cbca721cdb895e9b5bb4f"
+    },
+    {
+      "path": "docs/qa/rejected-nested-drop-20261209/builds/fixture-clippy.log",
+      "bytes": 8917,
+      "sha256": "aef3f515b5aa624077fdf44aef1a0c5e846c4ae2fdfbf774bc87975c1cf0d470"
+    },
+    {
+      "path": "docs/qa/rejected-nested-drop-20261209/code-review.json",
+      "bytes": 2403,
+      "sha256": "7646b72092f068d7c0ee80d2709fb5c6f1d662fcbe3141d6594be37af9b2e6da"
+    },
+    {
+      "path": "docs/qa/rejected-nested-drop-20261209/native/01-before-child-rejects.png",
+      "bytes": 71156,
+      "sha256": "9827e686f5b367fa67c3c54f70ac3104c124986e37fc6da58b44ef8568a9dcbe"
+    },
+    {
+      "path": "docs/qa/rejected-nested-drop-20261209/native/02-before-direct-parent.png",
+      "bytes": 70524,
+      "sha256": "da40a47281208b7394fbe9ce4e560374426bdf5e4f46227b93b90ed9a31eec3e"
+    },
+    {
+      "path": "docs/qa/rejected-nested-drop-20261209/native/03-before-child-accepts.png",
+      "bytes": 70520,
+      "sha256": "326daf58864c9f14bc5daa0676db99f0743e3ed6be2771efc8426ff9dfbe5e4f"
+    },
+    {
+      "path": "docs/qa/rejected-nested-drop-20261209/native/04-before-other-payload.png",
+      "bytes": 71180,
+      "sha256": "0859fe7e9102ef672c6b7435e5c8fdc80f750f0af049971aa2fc5640fb53251b"
+    },
+    {
+      "path": "docs/qa/rejected-nested-drop-20261209/native/05-after-ready.png",
+      "bytes": 74757,
+      "sha256": "bd8972d1bb3385051844f8be0b88b9cd879a1a8121328b9cdfbd9ca5b8514e85"
+    },
+    {
+      "path": "docs/qa/rejected-nested-drop-20261209/native/06-after-child-rejects.png",
+      "bytes": 73299,
+      "sha256": "f4f2f28df10b526180d217f135a1a6c22f1c1e0f9a36f7ba83c5dd692f113b49"
+    },
+    {
+      "path": "docs/qa/rejected-nested-drop-20261209/native/07-after-child-accepts.png",
+      "bytes": 73301,
+      "sha256": "836b35da3a9709d23394dcb9524036b909c5ae796ed575a0edccb8df8f9b2368"
+    },
+    {
+      "path": "docs/qa/rejected-nested-drop-20261209/native/08-after-both-reject.png",
+      "bytes": 73066,
+      "sha256": "2a36a92bf90b72fe812c1c97db28f2225e2e889fe4d2181a2d034df5956446c8"
+    },
+    {
+      "path": "docs/qa/rejected-nested-drop-20261209/native/09-after-other-payload.png",
+      "bytes": 73914,
+      "sha256": "8debfe4628117e27a435659adb9dddf4468a6e205d65aee9719c2fe130ee6563"
+    },
+    {
+      "path": "docs/qa/rejected-nested-drop-20261209/native/10-after-outside-drop.png",
+      "bytes": 73909,
+      "sha256": "b0eb16cca6873c1bf0920c7410330a7c22b8a41e57ff1532db9f5611df013590"
+    },
+    {
+      "path": "docs/qa/rejected-nested-drop-20261209/native/11-after-active-drag.png",
+      "bytes": 82393,
+      "sha256": "8681b3935cf1143e92d4930241a79224be4937082357f8423e31fbcefa314660"
+    },
+    {
+      "path": "docs/qa/rejected-nested-drop-20261209/native/12-after-escape-cancel.png",
+      "bytes": 75550,
+      "sha256": "dceff4728cf0c31898ef593c6a2416115850d4a9d95e02c797a7b8852754c599"
+    },
+    {
+      "path": "docs/qa/rejected-nested-drop-20261209/native/13-after-cancel-recovery.png",
+      "bytes": 73441,
+      "sha256": "b0fb1ef853dedc44e46459bfdbc2d42f45f869c9fc1df79eb5ccbaf490c8a7ef"
+    },
+    {
+      "path": "docs/qa/rejected-nested-drop-20261209/native/after-20261209T154345696Z.runtime.json",
+      "bytes": 448,
+      "sha256": "ab31739345849879a5c1e2a27376ae825406d42a59a819fa36853934fdc449fa"
+    },
+    {
+      "path": "docs/qa/rejected-nested-drop-20261209/native/after-20261209T154345696Z.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/qa/rejected-nested-drop-20261209/native/after-20261209T154345696Z.stdout.log",
+      "bytes": 434,
+      "sha256": "6c85c0946188dd829b063052d502b8a5c6627ca950da8dc4d54c207acca1528a"
+    },
+    {
+      "path": "docs/qa/rejected-nested-drop-20261209/native/before-20261209T153958890Z.runtime.json",
+      "bytes": 451,
+      "sha256": "8747fd4f143526174502c8ba90a092cde4c5d32f81add0c52371abec06a28eed"
+    },
+    {
+      "path": "docs/qa/rejected-nested-drop-20261209/native/before-20261209T153958890Z.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/qa/rejected-nested-drop-20261209/native/before-20261209T153958890Z.stdout.log",
+      "bytes": 263,
+      "sha256": "523e9635b92a77f3a1016f137879b2245feae76d85bddc7032ddcfd8813b4d80"
+    },
+    {
+      "path": "docs/qa/rejected-nested-drop-20261209/native/escape-native-input.json",
+      "bytes": 253,
+      "sha256": "4ab410c475c7dc863f59a9863c50c053a728e81844d776d6846ceee71c313656"
+    },
+    {
+      "path": "docs/qa/rejected-nested-drop-20261209/native/native-observations.json",
+      "bytes": 2555,
+      "sha256": "50aa7b4889313924b95ab55a5d831cbbfb62c1ead17f909ff8dba76728b757f8"
+    },
+    {
+      "path": "docs/qa/rejected-nested-drop-20261209/scripts/After.cmd",
+      "bytes": 137,
+      "sha256": "5efe78e81268e425cd84d1634307fe113c376906421354328a654ff85f732d40"
+    },
+    {
+      "path": "docs/qa/rejected-nested-drop-20261209/scripts/Before.cmd",
+      "bytes": 138,
+      "sha256": "393591c7f892e7f1a4b9fb1d9094c7933cdc348d6cbb14d277730588dffd88d4"
+    },
+    {
+      "path": "docs/qa/rejected-nested-drop-20261209/scripts/build-native.ps1",
+      "bytes": 2354,
+      "sha256": "f5f0db9a99eed8a61e6cac3688589968dd834b42cd0369caa4538b9fd839697f"
+    },
+    {
+      "path": "docs/qa/rejected-nested-drop-20261209/scripts/check-escape.ps1",
+      "bytes": 3170,
+      "sha256": "b81272d62982d77377ad6ef665da74beec04e4bb279351ec68cbb1dbedfce9a5"
+    },
+    {
+      "path": "docs/qa/rejected-nested-drop-20261209/scripts/check-fixture.ps1",
+      "bytes": 1318,
+      "sha256": "da0e07dea5425e5ea172e586a7867fca7dbc51afda6e2e6ea3dbccf26b8d41fc"
+    },
+    {
+      "path": "docs/qa/rejected-nested-drop-20261209/scripts/launch-review.ps1",
+      "bytes": 1447,
+      "sha256": "3fba7a3baed2b575834401d999e87547d40e9db8b5d817637d2fd2c31bb3cf48"
+    },
+    {
+      "path": "crates/gpui/examples/rejected_nested_drop.rs",
+      "bytes": 12877,
+      "sha256": "a9e82dc25e5626e6cff82a84559e7d4ff937f045cad922cddb87e736765e3672"
+    },
+    {
+      "path": "docs/REJECTED-NESTED-DROP-REVIEW.md",
+      "bytes": 13566,
+      "sha256": "4c967ff63c6659cf3efc5a3abffb1dd5ea8ed2cac1d1175b3a3c25eb3baa2d33"
+    }
+  ],
+  "gaps": [
+    "contributor personal code and manual review",
+    "macOS",
+    "Linux",
+    "physical trackpad",
+    "audible screen reader",
+    "other DPI configurations",
+    "minimum Rust version",
+    "whole workspace testing",
+    "Retro Fetcher/Distro integration"
+  ],
+  "clean_contribution_files": [
+    "RELEASE_NOTES.md",
+    "crates/gpui/src/elements/div.rs"
+  ],
+  "upstream_submission": "none"
+}

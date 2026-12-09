@@ -1,0 +1,12 @@
+{
+  "variant": "before",
+  "label": "Before - 9dd17996",
+  "process_id": 7944,
+  "source_commit": "9dd179965060690b5947623c0c0734460a3cbed7",
+  "binary_sha256": "912d8e52721e5f5927a73735d778c02ba904ef7169fa089e815c1d1c4e6f8d4a",
+  "started_utc": "2026-12-09T15:39:59.3128121Z",
+  "stdout": "before-20261209T153958890Z.stdout.log",
+  "stderr": "before-20261209T153958890Z.stderr.log",
+  "closed_utc": "2026-12-09T15:43:39.6728366Z",
+  "exit_code": 0
+}

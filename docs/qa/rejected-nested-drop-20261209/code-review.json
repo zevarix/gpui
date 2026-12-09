@@ -1,0 +1,55 @@
+{
+  "schema": "gpui-rejected-nested-drop-review/v1",
+  "kind": "independent static code review",
+  "reviewer": "independent agent /root/gpui_exact_review",
+  "repository": "zevarix/gpui",
+  "base": "9dd179965060690b5947623c0c0734460a3cbed7",
+  "head": "f77d71a5f9a3a88e06f133bb577abad4957e2a54",
+  "tree": "400ec064e5ce743b52428457be5d536e3d43eac0",
+  "verdict": "no candidate-introduced findings",
+  "findings": [],
+  "scope": {
+    "files": 2,
+    "additions": 175,
+    "deletions": 0,
+    "production_lines": 3,
+    "test_lines": 170,
+    "release_note_lines": 2
+  },
+  "inspected": [
+    "Interactivity::on_drop and can_drop",
+    "MouseUpEvent capture/bubble dispatch",
+    "Window::dispatch_mouse_event final cleanup",
+    "drag payload ownership and preview metadata",
+    "App::stop_active_drag",
+    "all five regression cases",
+    "release note",
+    "AGENTS.md",
+    "CONTRIBUTING.md"
+  ],
+  "rationale": [
+    "Rejection restores the same AnyDrag without cloning, allocation or another traversal.",
+    "Accepted drops still consume and stop propagation.",
+    "Unhandled mouse-up still clears the drag.",
+    "Tests assert receiver/value and ended active-drag state through real GPUI event dispatch."
+  ],
+  "cancellation_limit": "Regression invokes stop_active_drag directly; native Escape requires an explicit application binding.",
+  "preexisting_out_of_scope": "Repeated same-payload on_drop listeners on one element can reach an existing expect after the first accepts. This predates the candidate; the child/parent once-only test does not cover that independent behavior.",
+  "upstream_inspected": "e5b86cda3cba1780d9a86321f6919a340e344a3a",
+  "upstream_delta": "Only .github/workflows/native.yml, +38 lines.",
+  "instructions": {
+    "agents_blob": "32675fa45319b68a2419a2703a88d4a67df2b181",
+    "contributing_blob": "214c7362216a8f093dfd78a71e9b170045f58e7b"
+  },
+  "limits": [
+    "No tests rerun by independent reviewer.",
+    "No native operation or retained-log attestation by independent reviewer.",
+    "No claim of personal contributor understanding or acceptance.",
+    "No upstream submission."
+  ],
+  "controller_self_review": {
+    "role": "author/controller self-review, separate from independent review",
+    "scope": "fix, native fixture, source provenance and observed native evidence",
+    "rcs_advisory_revision": "ad3eac4002dc3d512518582f5dd82dfeeae40b25"
+  }
+}

@@ -1,0 +1,114 @@
+[
+  {
+    "variant": "before",
+    "scenario": "rejected child with eligible parent",
+    "started": 1,
+    "parent": 0,
+    "child": 0,
+    "active_drag": false,
+    "result": "confirmed defect",
+    "image": "01-before-child-rejects.png"
+  },
+  {
+    "variant": "before",
+    "scenario": "direct parent control",
+    "started": 1,
+    "parent": 1,
+    "child": 0,
+    "active_drag": false,
+    "result": "pass",
+    "image": "02-before-direct-parent.png"
+  },
+  {
+    "variant": "before",
+    "scenario": "accepted child",
+    "started": 1,
+    "parent": 0,
+    "child": 1,
+    "active_drag": false,
+    "result": "pass",
+    "image": "03-before-child-accepts.png"
+  },
+  {
+    "variant": "before",
+    "scenario": "different child payload",
+    "started": 1,
+    "parent": 1,
+    "child": 0,
+    "active_drag": false,
+    "result": "pass",
+    "image": "04-before-other-payload.png"
+  },
+  {
+    "variant": "after",
+    "scenario": "rejected child with eligible parent",
+    "started": 1,
+    "parent": 1,
+    "child": 0,
+    "active_drag": false,
+    "result": "pass",
+    "image": "06-after-child-rejects.png"
+  },
+  {
+    "variant": "after",
+    "scenario": "accepted child",
+    "started": 1,
+    "parent": 0,
+    "child": 1,
+    "active_drag": false,
+    "result": "pass",
+    "image": "07-after-child-accepts.png"
+  },
+  {
+    "variant": "after",
+    "scenario": "all targets reject",
+    "started": 1,
+    "parent": 0,
+    "child": 0,
+    "active_drag": false,
+    "result": "pass",
+    "image": "08-after-both-reject.png"
+  },
+  {
+    "variant": "after",
+    "scenario": "different child payload",
+    "started": 1,
+    "parent": 1,
+    "child": 0,
+    "active_drag": false,
+    "result": "pass",
+    "image": "09-after-other-payload.png"
+  },
+  {
+    "variant": "after",
+    "scenario": "release outside both targets",
+    "started": 1,
+    "parent": 0,
+    "child": 0,
+    "active_drag": false,
+    "result": "pass",
+    "image": "10-after-outside-drop.png"
+  },
+  {
+    "variant": "after",
+    "scenario": "Escape while native drag active",
+    "started": 1,
+    "parent": 0,
+    "child": 0,
+    "active_drag": false,
+    "result": "pass",
+    "image": "12-after-escape-cancel.png",
+    "active_image": "11-after-active-drag.png",
+    "cancellation_binding": "explicit fixture handler using stop_active_drag"
+  },
+  {
+    "variant": "after",
+    "scenario": "drag after Escape cancellation",
+    "started": 2,
+    "parent": 1,
+    "child": 0,
+    "active_drag": false,
+    "result": "pass",
+    "image": "13-after-cancel-recovery.png"
+  }
+]

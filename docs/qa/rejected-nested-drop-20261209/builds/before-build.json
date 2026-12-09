@@ -1,0 +1,23 @@
+{
+  "variant": "before",
+  "source_commit": "9dd179965060690b5947623c0c0734460a3cbed7",
+  "source_tree": "cf2c8d2d05007a94cbc5ccda8be97d3d37338aef",
+  "fixture_path": "crates/gpui/examples/rejected_nested_drop.rs",
+  "fixture_sha256": "a9e82dc25e5626e6cff82a84559e7d4ff937f045cad922cddb87e736765e3672",
+  "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)",
+  "cargo": "cargo 1.100.0 (3acc79c0c 2026-11-05)",
+  "platform": "x86_64-pc-windows-msvc",
+  "command": "cargo +1.100.0 build --locked --offline --jobs 2 -p gpui --example rejected_nested_drop",
+  "incremental": "0",
+  "dev_debug": "0",
+  "test_debug": "0",
+  "target_isolation": "separate target directories per engine revision",
+  "started_utc": "2026-12-09T15:37:00.3337095Z",
+  "completed_utc": "2026-12-09T15:39:04.1138699Z",
+  "exit_code": 0,
+  "binary_name": "gpui-drop-before.exe",
+  "binary_bytes": 29489152,
+  "binary_sha256": "912d8e52721e5f5927a73735d778c02ba904ef7169fa089e815c1d1c4e6f8d4a",
+  "log_sha256": "5a169719802ee3e48da340382e2bf40769aa387e0425e02f01a15cf3bc5648c6",
+  "tracked_changes": []
+}

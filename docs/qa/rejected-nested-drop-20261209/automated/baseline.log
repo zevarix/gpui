@@ -1,0 +1,29 @@
+   Compiling gpui_macros v0.1.0 (W:\worktrees\gpui-standalone-20261209\crates\gpui_macros)
+   Compiling jiff v1.1.1
+   Compiling env_filter v2.1.0
+   Compiling env_logger v0.11.13
+   Compiling lyon_extra v1.1.0
+   Compiling gpui v0.2.2 (W:\worktrees\gpui-standalone-20261209\crates\gpui)
+   Compiling gpui_d3d11 v0.1.0 (W:\worktrees\gpui-standalone-20261209\crates\gpui_d3d11)
+   Compiling gpui_windows v0.1.0 (W:\worktrees\gpui-standalone-20261209\crates\gpui_windows)
+   Compiling gpui_platform v0.1.0 (W:\worktrees\gpui-standalone-20261209\crates\gpui_platform)
+    Finished `test` profile [unoptimized] target(s) in 35.01s
+     Running unittests src\gpui.rs (target\debug\build\gpui/893ae2e45ac5f90a\out\gpui-893ae2e45ac5f90a.exe)
+
+running 1 test
+
+thread 'elements::div::tests::nested_drop_routes_to_the_first_eligible_target' (49796) panicked at crates\gpui\src\elements\div.rs:4740:13:
+assertion `left == right` failed: case: rejected child allows the parent to handle the drop
+  left: []
+ right: [("parent", 17)]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test elements::div::tests::nested_drop_routes_to_the_first_eligible_target ... FAILED
+
+failures:
+
+failures:
+    elements::div::tests::nested_drop_routes_to_the_first_eligible_target
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 541 filtered out; finished in 0.01s
+
+error: test failed, to rerun pass `-p gpui --lib`
