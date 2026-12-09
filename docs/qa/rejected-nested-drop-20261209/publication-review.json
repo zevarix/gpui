@@ -1,0 +1,88 @@
+{
+  "schema": "gpui-rejected-nested-drop-publication-review/v1",
+  "recorded_date": "2026-12-09",
+  "review_kind": "independent read-only publication and evidence review",
+  "reviewer": "independent agent /root/gpui_package_review",
+  "qualification_commit": "1da869656b7569311284ab746d5b4d496f3417e6",
+  "qualification_tree": "8904c72c991aad561ced804cef1740b88a245468",
+  "candidate": "f77d71a5f9a3a88e06f133bb577abad4957e2a54",
+  "baseline": "9dd179965060690b5947623c0c0734460a3cbed7",
+  "verdict": "ready for contributor personal review",
+  "material_findings": [],
+  "manifest_entries_verified": 41,
+  "original_automated_logs_verified": 4,
+  "native_binaries_verified": 2,
+  "representative_screenshots_personally_inspected": 4,
+  "relative_links_verified": 15,
+  "clean_contribution_files": 2,
+  "tests_rerun_by_reviewer": false,
+  "desktop_operated_by_reviewer": false,
+  "human_acceptance_completed": false,
+  "upstream_submission_authorized_by_review": false,
+  "assertions": [
+    "All manifest file sizes, SHA256 hashes and git blob identities matched the exact reviewed commit.",
+    "Original automated and native-build log hashes matched.",
+    "Both native execution receipts record exit code 0 and correct binary provenance.",
+    "Before, after, active-drag and canceled screenshots agree with documented counters and status.",
+    "The clean contribution remains two files, +175/-0, with its original worktree clean.",
+    "Guide distinguishes native agent operation, static review and pending personal contributor review."
+  ],
+  "controller_followup": {
+    "independent_review_scope": "Frozen package at 1da8696; this appended receipt records the result and subsequent readbacks.",
+    "upstream_reconciled": "5e2c8ee6d6aad180f1be703366fc4ab662687e65",
+    "fork_main_readback": "5e2c8ee6d6aad180f1be703366fc4ab662687e65",
+    "previous_upstream_inspection": "e5b86cda3cba1780d9a86321f6919a340e344a3a",
+    "new_upstream_commits": [
+      "9b87f91a15574765a61decced7d513158e4e150c",
+      "cefb1afddfc18fd619cd6a59e23d8608ef662b83",
+      "343538f6da045663681478ddf7f8fa860cf19995",
+      "5e2c8ee6d6aad180f1be703366fc4ab662687e65"
+    ],
+    "upstream_delta": "Documentation links and rustdoc-guide removal, website/docs tooling, and focus_cleanup benchmark relocation. The two div.rs edits are documentation links; drop routing, regression and AGENTS/CONTRIBUTING were not changed by this delta.",
+    "candidate_rebased": false,
+    "candidate_changed": false,
+    "upstream_policy_readback": {
+      "repository": "zed-industries/gpui",
+      "pull_request_creation_policy": "collaborators_only",
+      "source": "https://api.github.com/repos/zed-industries/gpui",
+      "note": "Submission remains subject to current repository access and human-led contribution policy. No upstream PR was attempted.",
+      "effective_user": "zevarix",
+      "viewer_permission": "READ"
+    },
+    "native_handoff": {
+      "purpose": "Fresh instances intentionally retained for Peder's personal review; not a new qualification run.",
+      "artifact_directory": "W:/worktrees/gpui-drop-review-artifacts-20261209",
+      "personal_notes": "Review-notes.md",
+      "windows": [
+        {
+          "variant": "before",
+          "pid": 44752,
+          "window_id": "638323646",
+          "started_utc": "2026-12-09T15:59:05.156Z",
+          "engine": "9dd179965060690b5947623c0c0734460a3cbed7",
+          "binary": "gpui-drop-before.exe",
+          "sha256": "912d8e52721e5f5927a73735d778c02ba904ef7169fa089e815c1d1c4e6f8d4a",
+          "runtime_receipt": "before-20261209T155905144Z.runtime.json"
+        },
+        {
+          "variant": "after",
+          "pid": 46944,
+          "window_id": "72814104",
+          "started_utc": "2026-12-09T15:59:19.964Z",
+          "engine": "f77d71a5f9a3a88e06f133bb577abad4957e2a54",
+          "binary": "gpui-drop-after.exe",
+          "sha256": "4adb3bc4b23f1ff19f0f2d1b5022ebb0cc31e86b5fcd3b0aa22dccc8fe938f8b",
+          "runtime_receipt": "after-20261209T155919955Z.runtime.json"
+        }
+      ],
+      "observed_state": "Both case 1, counters zero, no active drag; ready-state screenshots personally inspected.",
+      "launchers_tested": [
+        "Before.cmd",
+        "After.cmd"
+      ],
+      "close_instructions": "Close each demo normally. Its hidden launcher records the exit and ends.",
+      "preservation": "Existing Retro Fetcher process 16096 still running from its original 987d0625649a preview. No existing Fetcher/Distro app data or installed preview was changed.",
+      "cleanup_boundary": "Reconcile current PID, executable path and start time before any later cleanup; retained handoff PIDs are evidence, not future process authority."
+    }
+  }
+}
